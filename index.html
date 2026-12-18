@@ -124,6 +124,18 @@ main{padding:0 16px;display:flex;flex-direction:column;gap:14px;min-width:0}
 .btn:active,.chip:active,.stepper button:active,.x:active,.prod.sell:active{transform:translateY(3px);box-shadow:inset 0 2px 4px rgba(0,0,0,.2),0 0 0 var(--edge)}
 .chip[aria-pressed="true"]{transform:translateY(2px);box-shadow:inset 0 2px 5px rgba(0,0,0,.4),0 1px 0 var(--edge)}
 .btn[disabled],.prod.sell[disabled],.stepper button[disabled]{box-shadow:none;transform:none}
+.lnk{border:0;background:none;color:var(--muted);font-size:12px;text-decoration:underline;min-height:36px;padding:6px 12px}
+.sheet{animation:up .18s ease-out}
+@keyframes up{from{transform:translateY(24px);opacity:0}}
+.tc{position:fixed;inset:0;z-index:80;background:var(--bg);display:flex;flex-direction:column;align-items:center}
+.tc>*{width:100%;max-width:560px}
+.tc-body{flex:1;overflow:auto;padding:20px 16px;display:flex;flex-direction:column;gap:14px}
+.tc-foot{padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);background:var(--surface)}
+.tc h2{font-size:26px}.tc h3{font-size:18px}
+.tc ul{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.tc summary{font-weight:700;cursor:pointer;min-height:32px}
+.tc-full{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+.tc-full h3{font-size:16px}.tc-full p{margin:2px 0 0;font-size:14px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -136,7 +148,7 @@ main{padding:0 16px;display:flex;flex-direction:column;gap:14px;min-width:0}
     <div class="hdr-r"><button class="btn sm" id="curbtn" type="button"></button><div class="where" id="where">Cargando…</div></div>
   </header>
   <main id="main"></main>
-  <div class="foot"><button class="btn sm" id="bkbtn" type="button">Respaldo de datos</button><div>Hecho en Maracaibo por <b>PRØYET_RED</b></div></div>
+  <div class="foot"><button class="btn sm" id="bkbtn" type="button">Respaldo de datos</button><div>Hecho por <b>PRØYET_RED</b></div><button class="lnk" id="tcbtn" type="button">Términos y condiciones</button></div>
 </div>
 <div id="cartbar" class="cartbar" hidden></div>
 <nav class="nav" aria-label="Secciones"><div class="nav-in" id="nav"></div></nav>
@@ -178,6 +190,9 @@ const ICON={
   chart:'<svg viewBox="0 0 24 24"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>'
 };
 
+const TERMS={"meta": "Aplicación web de inventario y ventas · Un producto de PRØYET_RED · Versión 1.0 (beta) · Vigente desde: 18/12/2026", "titular": "Titular: David Martinez (nombre comercial NERAEL), que actúa bajo el estudio independiente PRØYET_RED. Correo: nerael.m@gmail.com · Sitio: nerael.vercel.app · WhatsApp: +57 304 6539171.", "summary": ["Arca se ofrece tal como está, en fase beta y sin costo; la versión final podrá tener un costo.", "Tus productos, ventas y costos se guardan en tu propio teléfono. Los responsables del proyecto no verán tu información o los datos que almacenes (tus datos no serán recibidos ni podrán ser vistos).", "Tú eres responsable de hacer copias de respaldo de tu información.", "Puedes compartir el enlace oficial de Arca. Pero no puedes copiarla, revenderla, modificarla ni publicarla en otro sitio, ya que esto será tratado como robo de propiedad y pueden ser llevadas a cabo acciones legales.", "Arca es una herramienta de apoyo: no reemplaza un software contable ni la asesoría tributaria.", "El Titular puede actualizar, cambiar o retirar la app, avisando cuando sea posible."], "clauses": [["Primera. Objeto y aceptación", "Estos términos regulan el acceso, la instalación y el uso de Arca. Al abrir, instalar o usar la aplicación, el Usuario declara haberlos leído y los acepta. Si no está de acuerdo, debe dejar de usarla."], ["Segunda. Definiciones", "Arca: la aplicación web instalable de inventario y ventas, con su código, diseño, ícono, textos y archivos. Canales Oficiales: nerael.vercel.app/arca/ y los enlaces o códigos QR que el Titular publique o entregue directamente. Datos del Usuario: productos, precios, costos, existencias, ventas y configuración que el Usuario registra. Respaldo: el archivo que Arca genera para que el Usuario guarde una copia de sus Datos. Versión beta: etapa de prueba en la que la aplicación puede cambiar o presentar errores."], ["Tercera. Descripción del servicio", "Arca permite registrar productos, controlar existencias, registrar ventas, ver un resumen diario, cambiar la moneda de visualización y exportar o importar Respaldos. Funciona en el navegador del dispositivo, sin cuentas de usuario, y puede usarse sin conexión después de la primera carga. Es una herramienta de apoyo para la gestión del negocio: no emite facturas, no lleva contabilidad ni calcula impuestos."], ["Cuarta. Capacidad y requisitos", "El Usuario declara ser mayor de edad (o contar con autorización de su representante legal) y usar Arca para gestionar su negocio. Necesita un dispositivo con navegador actualizado, con JavaScript y almacenamiento del navegador activados, e internet para la primera carga y para recibir actualizaciones. No se garantiza la compatibilidad con todos los dispositivos ni con todas las versiones de navegador."], ["Quinta. Licencia de uso", "El Titular concede al Usuario una licencia limitada, personal, no exclusiva, no transferible, revocable y gratuita para usar Arca en sus propios dispositivos y para su propio negocio, conforme a estos términos. Esta licencia no transfiere propiedad alguna sobre Arca ni permite sublicenciarla."], ["Sexta. Distribución oficial", "Arca se distribuye únicamente a través de los Canales Oficiales, como aplicación web instalable. No se distribuye por tiendas de aplicaciones ni como archivo descargable, salvo aviso expreso del Titular. El Usuario debe obtener y actualizar Arca solo desde los Canales Oficiales. El Titular no responde por copias, versiones o sitios que no provengan de los Canales Oficiales, ni por los daños que causen, incluido el robo de información. El Usuario puede compartir el enlace oficial con otros emprendedores, sin alterarlo ni presentarlo como propio."], ["Séptima. Usos y distribución no permitidos", "Sin autorización escrita del Titular está prohibido: (a) copiar Arca o su código para publicarlos, alojarlos o servirlos en otro dominio, servidor o tienda de aplicaciones; (b) vender, alquilar, prestar, sublicenciar o cobrar por el acceso a Arca; (c) modificar, adaptar, traducir, clonar o crear obras derivadas de la aplicación o de su diseño; (d) descompilar, aplicar ingeniería inversa o eludir sus medidas técnicas, salvo lo que la ley permita; (e) retirar o alterar la marca, los créditos o los avisos de PRØYET_RED; (f) usar Arca para actividades ilegales, engañosas o que infrinjan derechos de terceros; (g) presentar Arca como producto propio o de un tercero; (h) usar el nombre Arca, su ícono o las marcas PRØYET_RED y NERAEL de forma que genere confusión con el Titular."], ["Octava. Distribución por aliados, comunidades y marca blanca", "Quien quiera ofrecer Arca a sus propios clientes como parte de un servicio o paquete de pago, integrarla, personalizarla o distribuirla de forma masiva (por ejemplo, cursos, comunidades de emprendedores, cámaras de comercio, tiendas o agencias) necesita un acuerdo escrito con el Titular que defina alcance, duración, condiciones económicas, uso de marca y soporte. Sin ese acuerdo solo se permite compartir el enlace oficial. El Titular puede revocar la autorización si se incumple lo pactado."], ["Novena. Instalación, actualizaciones y versiones", "Al instalarla, Arca guarda una copia en el dispositivo para funcionar sin conexión. Cuando hay internet, la app busca y usa la versión más reciente publicada por el Titular; puede ser necesario cerrarla y abrirla de nuevo para ver los cambios. El Titular puede corregir errores y agregar, modificar o eliminar funciones. El Usuario debe mantener actualizado su navegador y su sistema. Desinstalar la app o borrar los datos del navegador puede eliminar los Datos del Usuario (cláusula undécima)."], ["Décima. Fase beta", "Arca está en fase beta: puede tener errores y cambiar de aspecto o de funcionamiento, y una actualización podría afectar los Datos del Usuario. Por eso se recomienda no depender de ella como único registro del negocio y hacer Respaldos con frecuencia. El Titular no garantiza que la versión final tenga las mismas funciones ni que siga siendo gratuita; si se introducen planes de pago, no se cobrará al Usuario sin su aceptación previa."], ["Undécima. Datos del Usuario, almacenamiento local y respaldos", "Los Datos del Usuario se guardan automáticamente en el almacenamiento del navegador del dispositivo donde se usa Arca. No se envían a servidores del Titular ni se sincronizan entre dispositivos. En consecuencia: (a) el Titular no puede ver, recuperar ni restaurar esos datos; (b) borrar los datos del navegador, usar modo incógnito, desinstalar la app o el navegador, restablecer o cambiar el dispositivo, o la limpieza automática de almacenamiento que haga el sistema, pueden causar la pérdida de los datos; (c) en algunos dispositivos, como el iPhone, la app instalada y el navegador guardan datos por separado; (d) el Usuario es el único responsable de hacer y conservar sus Respaldos. El Respaldo es un archivo sin cifrar que contiene productos, costos y ventas; el Usuario debe guardarlo y compartirlo con cuidado, y el Titular no responde por su uso ni por su divulgación."], ["Duodécima. Privacidad y tratamiento de datos", "Arca no pide registro, no incluye publicidad ni herramientas de analítica propias, y no recopila datos personales del Usuario ni de sus clientes. Para que la aplicación llegue al dispositivo, el sitio se aloja en Vercel y carga tipografías desde Google Fonts; esos proveedores pueden registrar datos técnicos de la conexión, como la dirección IP, el navegador y la fecha de la visita, según sus propias políticas. Si el Usuario decide escribir en Arca datos personales de terceros (por ejemplo, nombres de clientes), es responsable de ese tratamiento y de cumplir la normativa aplicable en su país (en Colombia, la Ley 1581 de 2012 y sus decretos reglamentarios); se recomienda no registrar datos sensibles ni de terceros. Los datos que el Usuario envíe al Titular por correo o WhatsApp se tratan conforme a la Política de Privacidad del estudio en nerael.vercel.app/privacidad."], ["Decimotercera. Responsabilidad del Usuario sobre la información y el uso comercial", "Los resultados que muestra Arca (valor del inventario, ventas, ganancia, alertas) dependen de lo que el Usuario registre. La «ganancia» se calcula como precio de venta menos costo por unidad, tal como fueron registrados, y no incluye comisiones, envíos, impuestos, pérdidas ni otros gastos. Cambiar la moneda solo cambia el símbolo que se muestra y no convierte precios: el Usuario debe actualizarlos. Arca no sustituye las obligaciones contables, fiscales, de facturación, de inventario o de protección al consumidor del Usuario, que siguen siendo suyas, y no constituye asesoría contable, tributaria ni legal."], ["Decimocuarta. Propiedad intelectual y marca", "Arca, su código, diseño, interfaz, textos, ícono y nombre, así como las marcas PRØYET_RED y NERAEL, pertenecen al Titular o se usan con licencia, y están protegidos por las normas de propiedad intelectual. El uso de Arca no concede derechos distintos a la licencia de la cláusula quinta. Las tipografías y componentes de terceros se rigen por sus propias licencias. Los Datos del Usuario pertenecen al Usuario, y el Titular no reclama derecho alguno sobre ellos."], ["Decimoquinta. Sugerencias y comentarios", "Si el Usuario envía ideas, reportes de errores o sugerencias, autoriza al Titular a usarlos para mejorar Arca, sin costo y sin obligación de reconocimiento, y sin revelar información confidencial del Usuario."], ["Decimosexta. Disponibilidad, terceros y fuerza mayor", "El Titular procura mantener Arca disponible, pero no garantiza un acceso continuo ni la ausencia de errores. Pueden ocurrir interrupciones por mantenimiento o por fallas del hosting, de internet o de plataformas de terceros. Ninguna parte responde por incumplimientos causados por hechos imprevisibles e irresistibles (cortes prolongados de energía o internet, desastres, fallas de plataformas de terceros, enfermedad grave, decisiones de autoridad)."], ["Decimoséptima. Exclusión de garantías y limitación de responsabilidad", "Arca se ofrece «tal como está» y «según disponibilidad». El Titular no garantiza resultados comerciales (ventas, ganancias, crecimiento) ni que los cálculos se ajusten a las necesidades fiscales o contables del Usuario. En la medida en que la ley lo permita, el Titular no responde por lucro cesante, pérdida de datos, interrupción del negocio, ni por daños derivados de servicios de terceros, de copias no oficiales, del dispositivo del Usuario o del uso indebido de Arca. Si el Usuario ha pagado por Arca, la responsabilidad total del Titular no excederá lo efectivamente pagado en los últimos doce (12) meses; si el uso es gratuito, se limita a lo que la ley no permita excluir. Nada de lo anterior limita las responsabilidades que la ley no permite limitar, como las derivadas de dolo."], ["Decimoctava. Soporte", "Atención por correo y WhatsApp en días hábiles, en general entre 8:00 a. m. y 6:00 p. m. (hora de Colombia), con respuesta por lo general dentro de 24 horas hábiles. Durante la fase beta el soporte se presta en la medida de lo posible, sin acuerdo de nivel de servicio. El mantenimiento, la personalización, la capacitación o el desarrollo adicional se cotizan aparte."], ["Decimonovena. Suspensión, terminación y retiro", "El Usuario puede dejar de usar Arca en cualquier momento desinstalándola; antes debe descargar su Respaldo. El Titular puede suspender o revocar la licencia si el Usuario incumple estos términos, en especial las cláusulas sexta a octava, y puede modificar, suspender o retirar Arca o sus Canales Oficiales, avisando con una anticipación razonable cuando sea posible. Tras la terminación, el Usuario debe dejar de usar Arca y eliminar las copias no autorizadas. Las cláusulas sobre propiedad intelectual, limitación de responsabilidad y ley aplicable siguen vigentes."], ["Vigésima. Modificaciones", "El Titular puede actualizar estos términos. La versión vigente estará publicada en nerael.vercel.app/arca/. Los cambios importantes se avisarán en el sitio o dentro de la app. Seguir usando Arca después de la fecha de vigencia de los cambios implica su aceptación."], ["Vigesimoprimera. Relación con otros términos", "Estos términos complementan los Términos y la Política de Privacidad generales del sitio nerael.vercel.app (/terminos y /privacidad). Para el uso de Arca prevalecen estos términos. Los servicios que el estudio presta por contrato (desarrollo, diseño o edición) se rigen por su contrato de prestación de servicios y sus políticas."], ["Vigesimosegunda. Comunicaciones y aceptación electrónica", "Las comunicaciones válidas son las enviadas al correo y al WhatsApp indicados en la cláusula 1 y los avisos que el Titular publique en el sitio o dentro de la app. Las partes aceptan que la aceptación electrónica de estos términos tenga plena validez probatoria (en Colombia, Ley 527 de 1999)."], ["Vigesimotercera. Ley aplicable y solución de controversias", "Las partes intentarán resolver cualquier diferencia de manera directa y de buena fe en un plazo de quince (15) días calendario. De no lograrlo, podrán acudir a conciliación y, de ser necesario, a la jurisdicción competente. Ley aplicable y jurisdicción: la ley de la República de Colombia y los jueces del domicilio del Titular en Colombia. Se respetan los derechos del Usuario que la ley no permita renunciar."], ["Vigesimocuarta. Disposiciones generales", "Si alguna cláusula resultara inválida, las demás seguirán vigentes. Que el Titular no exija un derecho no significa que renuncie a él. El Usuario no puede ceder su posición; el Titular podrá cederla informando al Usuario. Estos términos son el acuerdo completo sobre el uso de Arca y reemplazan versiones anteriores. Prevalece la versión en español."]]};
+const TERMS_KEY="arca.terminos.v1";
+const termsAccepted=()=>{try{return !!localStorage.getItem(TERMS_KEY)}catch(e){return false}};
 // ---------- datos y almacenamiento ----------
 const state={currency:"COP",products:[],sales:[],loaded:false,mode:"local",cart:{},view:"inv",q:"",filter:"all"};
 let dbNS=null,userId=null;
@@ -276,6 +291,34 @@ function field(id,label,attrs){
 }
 
 // ---------- hojas ----------
+function tapTwice(btn,ask,fn){
+  if(btn.dataset.armed){fn();return}
+  const old=btn.textContent;btn.dataset.armed="1";btn.textContent=ask;
+  setTimeout(()=>{if(btn.isConnected){delete btn.dataset.armed;btn.textContent=old}},3500);
+}
+function clearInventory(){
+  const ids=state.products.map(p=>p.id);state.products=[];state.cart={};
+  if(state.mode==="db")ids.forEach(del);else persistLocal();
+  render();toast("Inventario limpio");
+}
+function clearSheet(){
+  const n=state.products.length;
+  openSheet("Limpiar inventario",
+    h("p",{style:"margin:0",text:"Se borrarán los "+n+(n===1?" producto":" productos")+" de tu inventario. Tus ventas ya registradas se conservan. Esta acción no se puede deshacer."}),
+    h("button",{class:"btn",type:"button",onclick:exportBackup,text:"Descargar respaldo primero"}),
+    h("button",{class:"btn danger",type:"button",onclick:()=>{clearInventory();closeSheet()},text:"Sí, borrar todo"}));
+}
+function showTerms(first){
+  const ov=h("div",{class:"tc",role:"dialog","aria-modal":"true","aria-label":"Términos y condiciones"});
+  const close=()=>{ov.remove();document.body.style.overflow=""};
+  const act=first?h("button",{class:"btn primary",type:"button",onclick:()=>{try{localStorage.setItem(TERMS_KEY,String(Date.now()))}catch(e){}close()},text:"Acepto y continuar"}):h("button",{class:"btn primary",type:"button",onclick:close,text:"Cerrar"});
+  ov.append(h("div",{class:"tc-body"},h("h2",{text:"Términos y condiciones de uso"}),h("p",{class:"hint",style:"margin:0",text:TERMS.meta}),
+    h("div",{class:"card"},h("h3",{text:"Lo esencial, en palabras simples"}),h("ul",{},TERMS.summary.map(x=>h("li",{text:x})))),
+    h("details",{class:"card"},h("summary",{text:"Leer los términos completos"}),
+      h("div",{class:"tc-full"},h("p",{class:"small muted",text:TERMS.titular}),TERMS.clauses.map(([t,b])=>h("div",{},h("h3",{text:t}),h("p",{text:b})))))),
+    h("div",{class:"tc-foot"},act,first?h("p",{class:"hint",style:"margin:0;text-align:center",text:"Al tocar «Acepto y continuar» aceptas estos términos."}):null));
+  document.body.append(ov);document.body.style.overflow="hidden";act.focus();
+}
 function productSheet(p){
   const isNew=!p;const cur=p||{id:"p_"+uid(),kind:"p",name:"",price:0,cost:0,stock:0,min:3,created:Date.now()};
   const err=h("div",{class:"small",style:"color:var(--bad)",role:"alert"});
@@ -285,7 +328,10 @@ function productSheet(p){
   const stockI=field("f-stock","Unidades en stock",{type:"number",inputmode:"numeric",min:"0",value:cur.stock});
   const minI=field("f-min","Avisar cuando queden",{type:"number",inputmode:"numeric",min:"0",value:cur.min});
   let confirmDel=false;
-  const delBtn=isNew?null:h("button",{class:"btn danger",onclick:()=>{
+  const gain=h("div",{class:"hint","aria-live":"polite"});
+  const gIn=()=>{const pr=num(priceI.querySelector("input").value),co=num(costI.querySelector("input").value);gain.textContent=pr>0?"Ganancia por unidad: "+fmt(pr-co)+(co>0&&pr>co?" ("+Math.round((pr-co)/pr*100)+"% de margen)":""):""};
+  [priceI,costI].forEach(x=>x.querySelector("input").addEventListener("input",gIn));gIn();
+  const delBtn=isNew?null:h("button",{class:"btn danger",type:"button",onclick:()=>{
     if(!confirmDel){confirmDel=true;delBtn.textContent="¿Seguro? Toca otra vez para eliminar";return}
     removeProduct(cur.id);closeSheet();toast("Producto eliminado");
   },text:"Eliminar producto"});
@@ -296,7 +342,7 @@ function productSheet(p){
     const price=num(priceI.querySelector("input").value),cost=num(costI.querySelector("input").value);
     saveProduct(Object.assign({},cur,{name,price,cost,stock:Math.floor(num(stockI.querySelector("input").value)),min:Math.floor(num(minI.querySelector("input").value))}));
     closeSheet();toast(isNew?"Producto agregado":"Cambios guardados");
-  }},nameI,h("div",{class:"two"},priceI,costI),h("div",{class:"two"},stockI,minI),err,
+  }},nameI,h("div",{class:"two"},priceI,costI),gain,h("div",{class:"two"},stockI,minI),err,
     h("button",{class:"btn primary",type:"submit",text:isNew?"Agregar producto":"Guardar cambios"}),delBtn);
   openSheet(isNew?"Nuevo producto":"Editar producto",form);
 }
@@ -328,7 +374,8 @@ function cartSheet(){
     const total=items.reduce((a,{p,q})=>a+p.price*q,0);
     body.append(h("div",{class:"row",style:"justify-content:space-between;border-top:1px solid var(--line);padding-top:10px"},
       h("span",{style:"font-weight:700",text:"Total"}),h("span",{class:"qty",text:fmt(total)})),
-      h("button",{class:"btn primary",onclick:confirmSale,text:"Registrar venta"}));
+      h("button",{class:"btn primary",onclick:confirmSale,text:"Registrar venta"}),
+      h("button",{class:"btn",onclick:()=>{state.cart={};closeSheet();render()},text:"Vaciar venta"}));
   }
   draw();openSheet("Resumen de la venta",body);
 }
@@ -365,7 +412,7 @@ function matches(p){return p.name.toLowerCase().includes(state.q.toLowerCase().t
 
 let listHost;
 function paintInvList(){
-  const list=state.products.filter(matches).filter(p=>state.filter==="all"||p.stock<=p.min).sort((a,b)=>a.name.localeCompare(b.name,"es"));
+  const list=state.products.filter(matches).filter(p=>state.filter==="all"||(state.filter==="out"?p.stock<=0:p.stock<=p.min)).sort((a,b)=>a.name.localeCompare(b.name,"es"));
   listHost.replaceChildren();
   if(!list.length){listHost.append(h("div",{class:"card muted",text:state.q||state.filter!=="all"?"No hay productos que coincidan.":"Sin productos."}));return}
   const ul=h("ul",{class:"plist"});
@@ -387,9 +434,10 @@ function viewInventory(m){
     h("div",{class:"tile"},h("div",{class:"lbl",text:"Con poco stock"}),h("div",{class:"val",style:low?"color:var(--warn)":"",text:low})),
     h("div",{class:"tile wide"},h("div",{class:"lbl",text:"Dinero invertido en inventario"}),h("div",{class:"val",text:fmt(value)}))));
   const q=h("input",{class:"search",type:"search",placeholder:"Buscar producto",value:state.q,"aria-label":"Buscar producto",oninput:e=>{state.q=e.target.value;paintInvList()}});
-  const chips=h("div",{class:"chips"},[["all","Todos"],["low","Poco stock"]].map(([k,l])=>h("button",{class:"chip","aria-pressed":state.filter===k,onclick:e=>{state.filter=k;chips.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",String(c===e.currentTarget)));paintInvList()},text:l})));
+  const chips=h("div",{class:"chips"},[["all","Todos"],["low","Poco stock ("+low+")"],["out","Agotados ("+state.products.filter(p=>p.stock<=0).length+")"]].map(([k,l])=>h("button",{class:"chip","aria-pressed":state.filter===k,onclick:e=>{state.filter=k;chips.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",String(c===e.currentTarget)));paintInvList()},text:l})));
   listHost=h("div");
   m.append(q,chips,listHost);paintInvList();
+  m.append(h("button",{class:"btn danger",style:"align-self:center;margin-top:8px",onclick:clearSheet,text:"Limpiar todo el inventario"}));
   m.append(h("button",{class:"btn primary fab",onclick:()=>productSheet(),text:"+ Producto"}));
 }
 let sellHost;
@@ -441,7 +489,7 @@ function viewSummary(m){
   m.append(recent.length?h("ul",{class:"plist"},recent.map(s=>h("li",{class:"prod"},
     h("div",{class:"grow"},h("div",{style:"font-weight:700",text:fmt(s.total)}),
       h("div",{class:"small muted",style:"overflow-wrap:anywhere",text:new Date(s.ts).toLocaleString("es-CO",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+" · "+s.items.map(i=>i.qty+"× "+i.name).join(", ")})),
-    h("button",{class:"btn sm",onclick:()=>undoSale(s.id),"aria-label":"Anular venta de "+fmt(s.total),text:"Anular"})))):h("div",{class:"card muted",text:"Aún no hay ventas registradas."}));
+    h("button",{class:"btn sm",onclick:e=>tapTwice(e.currentTarget,"¿Anular?",()=>undoSale(s.id)),"aria-label":"Anular venta de "+fmt(s.total),text:"Anular"})))):h("div",{class:"card muted",text:"Aún no hay ventas registradas."}));
   m.append(h("button",{class:"btn",onclick:async()=>{
     const txt=summaryText(todays);
     try{await navigator.clipboard.writeText(txt);toast("Resumen copiado. Pégalo en WhatsApp.")}catch(e){openSheet("Resumen del día",h("pre",{style:"white-space:pre-wrap;font:inherit;margin:0",text:txt}))}
@@ -478,6 +526,13 @@ function exportBackup(){
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast("Respaldo descargado");
 }
+function exportCSV(){
+  const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+  const rows=[["Producto","Precio de venta","Costo","Unidades","Avisar cuando queden"],...state.products.map(p=>[p.name,p.price,p.cost,p.stock,p.min])];
+  const blob=new Blob(["\ufeff"+rows.map(r=>r.map(q).join(";")).join("\r\n")],{type:"text/csv;charset=utf-8"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="arca-inventario-"+new Date().toISOString().slice(0,10)+".csv";document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast("Inventario descargado");
+}
 function importBackup(file){
   const r=new FileReader();
   r.onerror=()=>toast("No se pudo leer el archivo.");
@@ -507,12 +562,15 @@ function backupSheet(){
     h("button",{class:"btn",onclick:()=>pick.click(),text:"Cargar un respaldo"}),
     h("p",{class:"hint",style:"margin:0",text:"Cargar un respaldo reemplaza los productos y ventas que tienes ahora."}),
     pick,
+    h("button",{class:"btn",onclick:exportCSV,text:"Descargar inventario para Excel"}),
     standalone?null:installEv?h("button",{class:"btn",onclick:async()=>{installEv.prompt();try{await installEv.userChoice}catch(e){}installEv=null;closeSheet()},text:"Instalar en este teléfono"}):h("p",{class:"hint",style:"margin:0",text:"Para instalarla: en iPhone toca Compartir y luego Agregar a pantalla de inicio. En Android abre el menú ⋮ y toca Instalar app."}));
 }
 $("#bkbtn").addEventListener("click",backupSheet);
 if("serviceWorker"in navigator&&location.protocol.indexOf("http")===0)navigator.serviceWorker.register("sw.js").catch(()=>{});
 $("#curbtn").addEventListener("click",currencySheet);
+$("#tcbtn").addEventListener("click",()=>showTerms(false));
 render();
+if(!termsAccepted())showTerms(true);
 initStorage().then(()=>{state.loaded=true;render()});
 })();
 </script>
