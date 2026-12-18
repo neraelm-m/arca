@@ -1,5 +1,5 @@
 // Red primero: si hay internet siempre ves la versión más nueva; sin internet, usa la copia guardada.
-const V = "arca-v1";
+const V = "arca-v2";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
